@@ -1,0 +1,66 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the suite
+        run: python run_tests.py
+
+      - name: The demo's seven claims
+        run: python -m minkowski demo
+
+      - name: Exit codes mean what the README says
+        shell: bash
+        run: |
+          set +e
+          check() {
+            expected=$1
+            shift
+            "$@" > /dev/null 2>&1
+            code=$?
+            if [ "$code" -ne "$expected" ]; then
+              echo "expected $expected, got $code: $*"
+              exit 1
+            fi
+            echo "ok $expected: $*"
+          }
+          python -m minkowski hnf examples/lattice.mat --json > cert.json
+          python -c "import json; c=json.load(open('cert.json')); c['u'][0][0]+=1; json.dump(c,open('bad.json','w'))"
+          check 0 python -m minkowski version
+          check 0 python -m minkowski hnf examples/lattice.mat
+          check 0 python -m minkowski check cert.json
+          check 1 python -m minkowski check bad.json
+          check 3 python -m minkowski hnf
+          check 3 python -m minkowski frobnicate
+          check 3 python -m minkowski
+          check 3 python -m minkowski det examples/singular.mat
+          check 3 python -m minkowski check examples/lattice.mat
+          rm -f cert.json bad.json
+
+      - name: Certificates parse as JSON and agree with hand checks
+        run: >
+          python -c "import json, subprocess, sys; run=lambda *a: subprocess.run([sys.executable, '-m', 'minkowski', *a], capture_output=True, text=True, check=True).stdout; h=json.loads(run('hnf', 'examples/lattice.mat', '--json')); assert h['hnf']==[[2,4,4],[0,6,0],[0,0,12]], h; s=json.loads(run('snf', 'examples/lattice.mat', '--json')); assert s['d']==[[2,0,0],[0,6,0],[0,0,12]], s; k=json.loads(run('solve', 'examples/lattice.mat', 'examples/rhs.vec', '--json')); assert k['consistent'] is False and k['modulus']==6 and k['witness']==[2,-1,-1], k; l=json.loads(run('lll', 'examples/basis.mat', '--json')); assert max(sum(x*x for x in row) for row in l['reduced'])==1, l; t=json.loads(run('solve', 'examples/singular.mat', 'examples/rhs.vec', '--json')); assert t['consistent'] is True and t['particular']==[11,-18,18,0] and len(t['kernel'])==2, t; print('json ok:', h['claim'], s['claim'], k['claim'], l['claim'], t['claim'])"
+
+      - name: Install it and run the console script
+        run: |
+          python -m pip install .
+          minkowski version
+          minkowski hnf examples/lattice.mat --json > c.json
+          minkowski check c.json
+          minkowski solve examples/singular.mat examples/rhs.vec

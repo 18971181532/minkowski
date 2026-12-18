@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="minkowski pipeline and modules">
+  <style>
+    .h1{font:700 19px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#0f172a}
+    .sub{font:11.5px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#475569}
+    .badge{font:700 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.3px}
+    .file{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#0f172a}
+    .body{font:10.2px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#334155}
+    .mono{font:9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#334155}
+    .arrow-label{font:9px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#64748b}
+    .code{font:700 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#ffffff}
+    .foot{font:10px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#64748b}
+    .foot-mono{font:9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#64748b}
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text class="h1" x="18" y="34">minkowski &#8212; exact integer linear algebra, checked twice</text>
+  <text class="sub" x="18" y="54">Matrices, transforms and witnesses are Python ints (Fractions only inside Gram-Schmidt). A second implementation re-checks every certificate.</text>
+
+  <!-- stage 1: parse -->
+  <rect x="18" y="78" width="210" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="88" width="4" height="140" rx="2" fill="#64748b"/>
+  <text class="badge" x="34" y="100" fill="#64748b">PARSE &#183; SEED</text>
+  <text class="file" x="34" y="120">matrix.py &#183; synth.py</text>
+  <text class="body" x="34" y="141">integers only; # starts a comment</text>
+  <text class="body" x="34" y="157">file:line on every bad token</text>
+  <text class="mono" x="34" y="177">2 4 4</text>
+  <text class="mono" x="34" y="191">-6 6 12</text>
+  <text class="mono" x="34" y="205">10 -4 -16</text>
+  <text class="body" x="34" y="225">deterministic Lcg matrices</text>
+
+  <line x1="230" y1="158" x2="254" y2="158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text class="arrow-label" x="242" y="149" text-anchor="middle">A</text>
+
+  <!-- stage 2: canonical forms -->
+  <rect x="256" y="78" width="210" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="256" y="88" width="4" height="140" rx="2" fill="#2563eb"/>
+  <text class="badge" x="272" y="100" fill="#2563eb">CANONICAL FORMS</text>
+  <text class="file" x="272" y="120">hnf.py &#183; snf.py</text>
+  <text class="mono" x="272" y="141">row_hnf: H = U A</text>
+  <text class="body" x="272" y="157">zero rows last, positive pivots,</text>
+  <text class="body" x="272" y="173">entries above pivots reduced</text>
+  <text class="mono" x="272" y="193">smith_normal_form: D = U A V</text>
+  <text class="body" x="272" y="209">diagonal, d1 | d2 | ... | dr</text>
+  <text class="body" x="272" y="225">Bareiss determinant, exact</text>
+
+  <line x1="468" y1="158" x2="492" y2="158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text class="arrow-label" x="480" y="149" text-anchor="middle">U, V, D</text>
+
+  <!-- stage 3: reduce and solve -->
+  <rect x="494" y="78" width="210" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="494" y="88" width="4" height="140" rx="2" fill="#7c3aed"/>
+  <text class="badge" x="510" y="100" fill="#7c3aed">REDUCE &#183; SOLVE</text>
+  <text class="file" x="510" y="120">lll.py &#183; integer.py</text>
+  <text class="mono" x="510" y="141">lll_reduce: B' = U B</text>
+  <text class="body" x="510" y="157">exact Fraction Gram-Schmidt,</text>
+  <text class="body" x="510" y="173">|mu| &lt;= 1/2, Lovasz, delta 3/4</text>
+  <text class="mono" x="510" y="193">solve_integer(A, b)</text>
+  <text class="body" x="510" y="209">x0 + K t, or witness y and q</text>
+  <text class="body" x="510" y="225">kernel_basis: K, W, W^T K = I</text>
+
+  <line x1="706" y1="158" x2="730" y2="158" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text class="arrow-label" x="718" y="149" text-anchor="middle">objects</text>
+
+  <!-- stage 4: certify -->
+  <rect x="732" y="78" width="210" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="732" y="88" width="4" height="140" rx="2" fill="#0f766e"/>
+  <text class="badge" x="748" y="100" fill="#0f766e">CERTIFY &#183; CLI</text>
+  <text class="file" x="748" y="120">report.py &#183; cli.py</text>
+  <text class="body" x="748" y="141">certificates for six claims</text>
+  <text class="mono" x="748" y="157">json_text: deterministic JSON</text>
+  <text class="body" x="748" y="173">human report or one-line verdict</text>
+  <text class="body" x="748" y="189">10 verbs; FILE or - for stdin</text>
+  <text class="mono" x="748" y="205">--json | check --json</text>
+  <text class="body" x="748" y="225">exit 0 / 1 / 2 / 3</text>
+
+  <!-- certificate path from certify to oracle -->
+  <polyline points="837,238 837,260 248,260 248,282" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="540" y="243" width="222" height="15" fill="#ffffff"/>
+  <text class="arrow-label" x="651" y="254" text-anchor="middle">certificate JSON &#8594; minkowski check</text>
+
+  <!-- oracle -->
+  <rect x="18" y="282" width="440" height="176" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <rect x="18" y="292" width="4" height="156" rx="2" fill="#b45309"/>
+  <text class="badge" x="34" y="304" fill="#b45309">CHECK</text>
+  <text class="file" x="34" y="323">oracle.py</text>
+  <text class="body" x="102" y="323">own multiply, rank, Bareiss, Gram-Schmidt</text>
+  <text class="mono" x="34" y="344"><tspan font-weight="700" fill="#2563eb">hnf   </tspan> U unimodular &#183; U A = H &#183; zero rows last &#183; 0 &lt;= above &lt; pivot</text>
+  <text class="mono" x="34" y="361"><tspan font-weight="700" fill="#7c3aed">snf   </tspan> U, V unimodular &#183; U A V = D &#183; d_i &gt; 0 &#183; d_i | d_i+1</text>
+  <text class="mono" x="34" y="378"><tspan font-weight="700" fill="#0f766e">lll   </tspan> U unimodular &#183; U B = B' &#183; |mu| &lt;= 1/2 &#183; Lovasz (3/4)</text>
+  <text class="mono" x="34" y="395"><tspan font-weight="700" fill="#b45309">kernel</tspan> A K = 0 &#183; W^T K = I &#183; count = n - rank(A)</text>
+  <text class="mono" x="34" y="412"><tspan font-weight="700" fill="#be123c">solve </tspan> consistent: A x0 = b, A K = 0, W^T K = I</text>
+  <text class="mono" x="34" y="428">        otherwise: witness y, modulus q = 0 or q &gt;= 2</text>
+  <text class="mono" x="34" y="445"><tspan font-weight="700" fill="#475569">det   </tspan> independent Bareiss elimination agrees</text>
+
+  <line x1="458" y1="370" x2="498" y2="370" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- verdict and exit codes -->
+  <rect x="500" y="282" width="442" height="176" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="500" y="292" width="4" height="156" rx="2" fill="#dc2626"/>
+  <text class="badge" x="516" y="304" fill="#dc2626">VERDICT</text>
+  <text class="file" x="516" y="323">four exit codes</text>
+
+  <rect x="516" y="334" width="24" height="19" rx="4" fill="#15803d"/>
+  <text class="code" x="528" y="348" text-anchor="middle">0</text>
+  <text class="body" x="550" y="348">the answer was produced, or check accepted the certificate</text>
+
+  <rect x="516" y="362" width="24" height="19" rx="4" fill="#b91c1c"/>
+  <text class="code" x="528" y="376" text-anchor="middle">1</text>
+  <text class="body" x="550" y="376">check listed at least one problem (printed, never raised)</text>
+
+  <rect x="516" y="390" width="24" height="19" rx="4" fill="#b45309"/>
+  <text class="code" x="528" y="404" text-anchor="middle">2</text>
+  <text class="body" x="550" y="404">an internal invariant broke &#8212; a bug in minkowski</text>
+
+  <rect x="516" y="418" width="24" height="19" rx="4" fill="#475569"/>
+  <text class="code" x="528" y="432" text-anchor="middle">3</text>
+  <text class="body" x="550" y="432">bad matrix, vector, certificate, file or command line</text>
+
+  <text class="foot" x="516" y="450" fill="#475569" style="font-style:italic">A false claim is data: the oracle returns a list of problems.</text>
+
+  <text class="foot" x="18" y="492">Every answer is a certificate: check re-verifies it with arithmetic written from scratch, sharing nothing with the solvers.</text>
+  <text class="foot-mono" x="18" y="514">minkowski 1.0.0 &#183; zero runtime dependencies &#183; Python 3.10+ &#183; exact integers and Fractions, never floats &#183; MIT</text>
+</svg>

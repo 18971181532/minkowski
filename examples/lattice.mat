@@ -1,0 +1,5 @@
+# A rank-3 lattice in Z^3.
+# Row HNF: [2 4 4; 0 6 0; 0 0 12].  Smith form: diag(2, 6, 12).
+2 4 4
+-6 6 12
+10 -4 -16

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="minkowski certificate identities">
+  <style>
+    .h1{font:700 19px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#0f172a}
+    .sub{font:11.5px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#475569}
+    .claim{font:700 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .cmd{font:8.6px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#64748b}
+    .fields{font:10px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#0f172a}
+    .check{font:8.8px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#334155}
+    .ex{font:8.8px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#0f172a}
+    .prob{font:8.8px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#b91c1c}
+    .foot{font:10px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#64748b}
+  </style>
+
+  <rect width="960" height="600" fill="#ffffff"/>
+
+  <text class="h1" x="18" y="34">minkowski &#8212; six certificates, six sets of identities</text>
+  <text class="sub" x="18" y="54">Each solver emits plain JSON; check re-derives every right-hand side from the claimed numbers alone and lists what fails.</text>
+
+  <!-- card 1: hnf -->
+  <rect x="18" y="84" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="92" width="4" height="198" rx="2" fill="#2563eb"/>
+  <text class="claim" x="34" y="108" fill="#2563eb">hnf</text>
+  <text class="cmd" x="298" y="106" text-anchor="end">minkowski hnf A --json</text>
+  <line x1="32" y1="118" x2="302" y2="118" stroke="#e2e8f0"/>
+  <text class="fields" x="34" y="136">fields: a, hnf, u</text>
+  <text class="check" x="34" y="156">&#183; det(U) = +1 or -1</text>
+  <text class="check" x="34" y="171">&#183; H = U A</text>
+  <text class="check" x="34" y="186">&#183; zero rows at the bottom</text>
+  <text class="check" x="34" y="201">&#183; pivot &gt; 0, pivot columns increase</text>
+  <text class="check" x="34" y="216">&#183; 0 &lt;= entry above pivot &lt; pivot</text>
+  <rect x="28" y="228" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="36" y="242">H = [2 4 4; 0 6 0; 0 0 12]</text>
+  <text class="ex" x="36" y="257">det(U) = -1, rank 3</text>
+  <text class="prob" x="34" y="285">problem: row 0 has pivot -1, not positive</text>
+
+  <!-- card 2: snf -->
+  <rect x="330" y="84" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="330" y="92" width="4" height="198" rx="2" fill="#7c3aed"/>
+  <text class="claim" x="346" y="108" fill="#7c3aed">snf</text>
+  <text class="cmd" x="610" y="106" text-anchor="end">minkowski snf A --json</text>
+  <line x1="344" y1="118" x2="614" y2="118" stroke="#e2e8f0"/>
+  <text class="fields" x="346" y="136">fields: a, d, u, v</text>
+  <text class="check" x="346" y="156">&#183; det(U) = &#177;1, det(V) = &#177;1</text>
+  <text class="check" x="346" y="171">&#183; D = U A V, entry by entry</text>
+  <text class="check" x="346" y="186">&#183; D is diagonal</text>
+  <text class="check" x="346" y="201">&#183; d1 | d2 | ... | dr, all positive</text>
+  <text class="check" x="346" y="216">&#183; zeros on the diagonal come last</text>
+  <rect x="340" y="228" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="348" y="242">D = diag(2, 6, 12) with 2 | 6 | 12</text>
+  <text class="ex" x="348" y="257">|det A| = 144 = 2 * 6 * 12</text>
+  <text class="prob" x="346" y="285">problem: d[0] = 2 does not divide d[1] = 3</text>
+
+  <!-- card 3: lll -->
+  <rect x="642" y="84" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="642" y="92" width="4" height="198" rx="2" fill="#0f766e"/>
+  <text class="claim" x="658" y="108" fill="#0f766e">lll</text>
+  <text class="cmd" x="922" y="106" text-anchor="end">minkowski lll B --json</text>
+  <line x1="656" y1="118" x2="926" y2="118" stroke="#e2e8f0"/>
+  <text class="fields" x="658" y="136">fields: basis, reduced, u</text>
+  <text class="check" x="658" y="156">&#183; det(U) = &#177;1 and B' = U B</text>
+  <text class="check" x="658" y="171">&#183; reduced rows are independent</text>
+  <text class="check" x="658" y="186">&#183; |mu[i][j]| &lt;= 1/2 for j &lt; i</text>
+  <text class="check" x="658" y="201">&#183; ||b*_i||^2 &gt;= (3/4 - mu^2)||b*_i-1||^2</text>
+  <text class="check" x="658" y="216">&#183; exact Fraction Gram-Schmidt</text>
+  <rect x="652" y="228" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="660" y="242">seed 3: max squared length 29 -&gt; 1</text>
+  <text class="ex" x="660" y="257">B' = U B, det(U) = -1</text>
+  <text class="prob" x="658" y="285">problem: Lovasz fails at row 1: 1 &lt; 2</text>
+
+  <!-- card 4: kernel -->
+  <rect x="18" y="316" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="324" width="4" height="198" rx="2" fill="#b45309"/>
+  <text class="claim" x="34" y="340" fill="#b45309">kernel</text>
+  <text class="cmd" x="298" y="338" text-anchor="end">minkowski kernel A --json</text>
+  <line x1="32" y1="350" x2="302" y2="350" stroke="#e2e8f0"/>
+  <text class="fields" x="34" y="368">fields: a, basis, dual</text>
+  <text class="check" x="34" y="388">&#183; A K = 0 for every basis vector</text>
+  <text class="check" x="34" y="403">&#183; W^T K = I (dual basis)</text>
+  <text class="check" x="34" y="418">&#183; #basis = n - rank(A)</text>
+  <text class="check" x="34" y="433">&#183; dual and basis counts agree</text>
+  <text class="check" x="34" y="448">&#183; rank recomputed over Q</text>
+  <rect x="28" y="460" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="36" y="474">3x4 matrix, rank 2 -&gt; 2 vectors</text>
+  <text class="ex" x="36" y="489">A K = 0, W^T K = I_2</text>
+  <text class="prob" x="34" y="517">problem: a * basis[0] is [2, -6, 1], not zero</text>
+
+  <!-- card 5: solve -->
+  <rect x="330" y="316" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="330" y="324" width="4" height="198" rx="2" fill="#be123c"/>
+  <text class="claim" x="346" y="340" fill="#be123c">solve</text>
+  <text class="cmd" x="610" y="338" text-anchor="end">minkowski solve A b --json</text>
+  <line x1="344" y1="350" x2="614" y2="350" stroke="#e2e8f0"/>
+  <text class="fields" x="346" y="368">fields: a, b, consistent + one branch</text>
+  <text class="check" x="346" y="388">&#183; yes: A x0 = b, A K = 0, W^T K = I</text>
+  <text class="check" x="346" y="403">&#183; no, q = 0: y^T A = 0, y^T b != 0</text>
+  <text class="check" x="346" y="418">&#183; no, q &gt;= 2: q | y^T A, q does not | y^T b</text>
+  <text class="check" x="346" y="433">&#183; modulus 1 cannot separate anything</text>
+  <text class="check" x="346" y="448">&#183; #kernel = n - rank(A)</text>
+  <rect x="340" y="460" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="348" y="474">2x = 1 -&gt; y = [1], modulus 2</text>
+  <text class="ex" x="348" y="489">singular 2x2 -&gt; y = [1, -2], modulus 0</text>
+  <text class="prob" x="346" y="517">problem: witness y has y^T b = 0; not separating</text>
+
+  <!-- card 6: det -->
+  <rect x="642" y="316" width="294" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="642" y="324" width="4" height="198" rx="2" fill="#475569"/>
+  <text class="claim" x="658" y="340" fill="#475569">det</text>
+  <text class="cmd" x="922" y="338" text-anchor="end">minkowski det A --json</text>
+  <line x1="656" y1="350" x2="926" y2="350" stroke="#e2e8f0"/>
+  <text class="fields" x="658" y="368">fields: a, value</text>
+  <text class="check" x="658" y="388">&#183; a must be square</text>
+  <text class="check" x="658" y="403">&#183; value must be an integer</text>
+  <text class="check" x="658" y="418">&#183; independent Bareiss agrees</text>
+  <text class="check" x="658" y="433">&#183; row swaps carry the sign</text>
+  <text class="check" x="658" y="448">&#183; zero when the matrix is singular</text>
+  <rect x="652" y="460" width="274" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="ex" x="660" y="474">det([2 4 4; -6 6 12; 10 -4 -16])</text>
+  <text class="ex" x="660" y="489">  = -144, integer divisions only</text>
+  <text class="prob" x="658" y="517">problem: claimed 5, elimination gives -2</text>
+
+  <text class="foot" x="18" y="562">A malformed certificate raises an input error (exit 3); a well-formed false claim returns a list of problems and exit 1.</text>
+  <text class="foot" x="18" y="582">examples/ holds the inputs behind these cards: lattice.mat, basis.mat, singular.mat, rhs.vec, modular.mat, unsolvable.mat.</text>
+</svg>

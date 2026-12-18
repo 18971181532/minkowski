@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minkowski-exact"
+version = "1.0.0"
+description = "Exact integer linear algebra on lattices: Hermite and Smith normal forms, LLL reduction, integer linear systems and kernels, each with a certificate checked by an independent oracle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "18971181532", email = "18971181532@users.noreply.github.com" }]
+keywords = [
+    "lattice",
+    "hermite-normal-form",
+    "smith-normal-form",
+    "lll-reduction",
+    "integer-linear-algebra",
+    "exact-arithmetic",
+    "certified-computation",
+    "diophantine",
+    "certificate",
+    "cli",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Environment :: Console",
+]
+
+[project.scripts]
+minkowski = "minkowski.cli:main"
+
+[tool.setuptools]
+packages = ["minkowski"]
